@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Series | TVMaze API</title>
+  <link rel="stylesheet" href="scss/main.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__contenedor">
+      <h1 class="header__titulo">SeriesHub</h1>
+      <form id="form-busqueda" class="buscador">
+        <input 
+          type="text" 
+          id="input-busqueda" 
+          class="buscador__input" 
+          placeholder="Buscar serie (ej. Breaking Bad, Batman)..."
+          required
+        >
+        <button type="submit" class="buscador__boton">Buscar</button>
+        <button type="button" id="btn-inicio" class="buscador__boton buscador__boton--secundario">Ver Populares</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="principal">
+    <section class="catalogo">
+      <h2 id="titulo-seccion" class="catalogo__subtitulo">Series Destacadas</h2>
+      <p id="mensaje-estado" class="catalogo__estado"></p>
+      <div id="grid-series" class="catalogo__grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal para detalles y elenco (segundo/tercer endpoint) -->
+  <dialog id="modal-detalle" class="modal">
+    <div id="contenido-modal" class="modal__contenido"></div>
+  </dialog>
+
+  <footer class="footer">
+    <p>Datos obtenidos en tiempo real desde TVMaze API</p>
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
